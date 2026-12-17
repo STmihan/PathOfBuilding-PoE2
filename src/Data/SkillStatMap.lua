@@ -1274,6 +1274,9 @@ return function(mod, flag, skill)
 ["active_skill_base_all_damage_%_to_gain_as_lightning"] = {
 	mod("DamageGainAsLightning", "BASE", nil),
 },
+["non_skill_base_all_damage_%_to_gain_as_physical_if_used_from_readied"] = {
+	mod("DamageGainAsPhysical", "BASE", nil, 0, 0, { type = "Condition", var = "Readied" }),
+},
 ["non_skill_base_all_damage_%_to_gain_as_lightning"] = {
 	mod("DamageGainAsLightning", "BASE", nil),
 },
@@ -2115,6 +2118,9 @@ return function(mod, flag, skill)
 },
 ["physical_damage_taken_+%"] = {
 	mod("PhysicalDamageTaken", "INC", nil),
+},
+["support_physical_damage_taken_while_bleeding_+%"] = {
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
 },
 ["enemies_you_shock_take_%_increased_physical_damage"] = {
 	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "Shocked" }),
